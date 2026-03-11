@@ -24,18 +24,6 @@ Suricata 7.0+
 
 Network Connectivity: Both VMs on the same subnet (192.168.0.0/24).
 
-## Step-by-Step Implementation
-1. Suricata Installation & Configuration
-Install Suricata and update the rule signatures:
-
-sudo apt update && sudo apt install suricata -y
-sudo suricata-update
-Configure the network interface in /etc/suricata/suricata.yaml:
-
-Set HOME_NET to [192.168.0.0/24]
-
-Set af-packet interface to enp0s3
-
 Enable Promiscuous mode:
 
 sudo ip link set enp0s3 promisc on
