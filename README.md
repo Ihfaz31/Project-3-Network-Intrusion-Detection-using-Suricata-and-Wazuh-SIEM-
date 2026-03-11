@@ -24,30 +24,6 @@ Suricata 7.0+
 
 Network Connectivity: Both VMs on the same subnet (192.168.0.0/24).
 
-Enable Promiscuous mode:
-
-sudo ip link set enp0s3 promisc on
-2. Service Management
-Start and enable the Suricata service:
-
-sudo systemctl enable suricata
-sudo systemctl start suricata
-sudo systemctl status suricata
-3. Wazuh Integration
-Edit the Wazuh manager configuration (/var/ossec/etc/ossec.conf) to monitor Suricata’s JSON logs:
-
-XML
-
-<localfile>
-  <log_format>json</log_format>
-  <location>/var/log/suricata/eve.json</location>
-</localfile>
-Restart Wazuh to apply changes:
-
-sudo systemctl restart wazuh-manager
-4. Attack Simulation
-From the Kali Linux machine, perform an aggressive scan or a forced NIDS test:
-
 # Aggressive Nmap Scan
 sudo nmap -A 192.168.0.79
 
